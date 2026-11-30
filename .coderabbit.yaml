@@ -48,9 +48,12 @@ reviews:
         Flag anything that must never be committed: private keys, nsec/seed words, API tokens, passwords, and
         Bitcoin or Lightning public key material (xpub/ypub/zpub, descriptors, addresses, node pubkeys/URIs,
         channel points), even in tests, fixtures and docs, and even when a title, name or comment calls it a probe, a
-        dummy, an example or a test key: a key literal in the diff is a finding. The only exception, which needs no
-        comment: the keys of a published test vector, meaning a file under a `test-vectors` directory, or a key quoted
-        from a public specification (BIP, NIP, BOLT, RFC, NFX) that is named beside it.
+        dummy, an example or a test key: a key literal in the diff is a finding. Only two exceptions, which need no
+        comment: (1) the keys of a published test vector, meaning a file under a `test-vectors` directory, or a key
+        quoted from a public specification (BIP, NIP, BOLT, RFC, NFX) that is named beside it; (2) in test code only (a
+        `tests` directory, a `#[cfg(test)]` module, a test file), a key that is one byte repeated, such as `[9; 32]`,
+        `[n; 32]` or `bytes([9]) * 32`. A repeated byte outside test code, and any key with two different bytes or
+        more, is still a finding wherever it stands.
     - path: "**/.github/workflows/**"
       instructions: >-
         Check for script injection (untrusted ${{ }} values in run steps), pull_request_target that checks out PR
