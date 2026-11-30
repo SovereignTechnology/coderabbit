@@ -12,8 +12,8 @@ own; a repository's own `.coderabbit.yaml` wins.
 - Fix comments, fix CI and merge-conflict help are on.
 - Secret, supply-chain and workflow scanners are on (Semgrep, Gitleaks, TruffleHog, OSV-Scanner, Trivy, Checkov,
   zizmor, actionlint, ShellCheck, Hadolint).
-- Keys never belong in a repository, tests included; published test vectors are the one exception (our specs publish
-  vector keys on purpose).
+- Keys never belong in a repository, tests included, with two exceptions: published test vectors (our specs publish
+  vector keys on purpose), and in test code a key that is one byte repeated, such as `[9; 32]`.
 - Dependabot and Renovate PRs are skipped (dependency bumps are checked separately).
 
 Check which file a pull request used with `@coderabbitai configuration` (values from here read "Central YAML").
