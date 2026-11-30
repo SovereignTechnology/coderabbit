@@ -47,7 +47,11 @@ reviews:
       instructions: >-
         Flag anything that must never be committed: private keys, nsec/seed words, API tokens, passwords, and
         Bitcoin or Lightning public key material (xpub/ypub/zpub, descriptors, addresses, node pubkeys/URIs,
-        channel points), even in tests, fixtures and docs.
+        channel points), even in tests, fixtures and docs. Two exceptions, which need no comment: (1) a test key that is
+        obviously synthetic and so can never hold anything, such as one byte repeated ([9u8; 32], 0x0101...01), a small
+        counter, or a key expanded from a small test number or a fixed label; (2) the keys of a published test vector,
+        meaning a file under a `test-vectors` directory, or a key quoted from a public specification (BIP, NIP, BOLT,
+        RFC, NFX) that is named beside it. Any other key that looks random is still a finding, in tests too.
     - path: "**/.github/workflows/**"
       instructions: >-
         Check for script injection (untrusted ${{ }} values in run steps), pull_request_target that checks out PR
